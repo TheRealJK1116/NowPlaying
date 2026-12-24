@@ -20,8 +20,12 @@ val smaliToRemove = arrayOf(
 )
 
 fun getLocalProperty(key: String): String? {
+    val localProperties = File(rootProject.rootDir, "local.properties")
+    if (!localProperties.exists()) {
+        throw Exception("local.properties not found — see README")
+    }
     return java.util.Properties().apply {
-        load(java.io.FileInputStream(File(rootProject.rootDir, "local.properties")))
+        load(java.io.FileInputStream(localProperties))
     }.getProperty(key)
 }
 

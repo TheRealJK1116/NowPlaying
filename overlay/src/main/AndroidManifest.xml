@@ -8,7 +8,7 @@
         android:name="com.kieronquinn.app.pixelambientmusic.ACCESS_SERVICE"
         android:icon="@drawable/ic_media_stream_on_gblue"
         android:label="Access Now Playing"
-        android:protectionLevel="signature" />
+        android:protectionLevel="normal" />
 
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
