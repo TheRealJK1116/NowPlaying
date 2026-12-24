@@ -55,7 +55,16 @@ Ambient Music Mod builds Now Playing on-device (via Shizuku as the `shell` user)
 
 ### How `base.apk` and `apktool.jar` reach the device
 
-Both files are gitignored (`base.apk`, `tools/*`) and both are required before `buildApkRelease` can run. They are distributed as **assets on a separate pinned GitHub release with tag `build-inputs`** in this repo (holding `base.apk` + `apktool.jar`, plus the optional `armeabi-v7a` / `x86_64` `.so` files for full ABI coverage), alongside normal versioned releases for the built APK. Ambient Music Mod downloads them from that release via the GitHub Releases API, exactly like it downloads the built APK. They are deliberately **not** attached to the versioned APK releases: `base.apk` is itself an APK, so co-locating it with `NowPlaying.apk` would confuse Ambient Music Mod's asset selection (first asset with `Content-Type: application/vnd.android.package-archive`).
+Both files are gitignored (`base.apk`, `tools/*`) and both are required before
+`buildApkRelease` can run, but they reach the device differently:
+
+- **`apktool.jar`** is an asset on the pinned GitHub release tagged `build-inputs`.
+  Ambient Music Mod downloads it from that release via the GitHub Releases API.
+- **`base.apk` is deliberately not hosted anywhere.** It is a 127 MB Android System
+  Intelligence APK from APKMirror, which does not allow automated downloads. Ambient
+  Music Mod asks the user to pick it once — from [this pinned build](https://www.apkmirror.com/apk/google-inc/device-personalization-services/device-personalization-services-u-0-droidfood-pixel6-514591756-release/android-system-intelligence-u-0-droidfood-pixel6-514591756-2-android-apk-download/) — and caches it.
+  The version is pinned because newer builds are an older branch of Now Playing
+  without Now Playing Summary.
 
 ## For maintainers: publishing releases
 
